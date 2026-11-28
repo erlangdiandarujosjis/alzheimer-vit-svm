@@ -1,0 +1,233 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f2f7fb;
+    color: #2b4c6f;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Soft Medical Blue */
+.site-header {
+    width: 100%;
+    padding: 22px 20px;
+    background-color: #ffffff;
+    border-top: 4px solid #67a3d9;
+    border-bottom: 1px solid #d8e8f5;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(91, 155, 213, 0.07);
+}
+
+.site-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2b4c6f;
+    letter-spacing: -0.01em;
+}
+
+/* Main Container */
+.main-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 44px 20px;
+}
+
+/* Halaman Utama: Card Upload Image (Gambar 3.10) */
+.upload-form {
+    width: 100%;
+    max-width: 500px;
+    background-color: #ffffff;
+    border: 1px solid #d8e8f5;
+    border-radius: 10px;
+    padding: 32px 32px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(91, 155, 213, 0.08);
+}
+
+.section-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2b4c6f;
+    margin-bottom: 18px;
+}
+
+.upload-box {
+    width: 100%;
+    min-height: 220px;
+    border: 2px dashed #7ab3e0;
+    border-radius: 8px;
+    background-color: #f7fbfe;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 20px;
+    text-align: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.upload-box:hover,
+.upload-box.dragover {
+    background-color: #ebf4fc;
+    border-color: #5b9bd5;
+}
+
+.upload-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #466d91;
+    margin-bottom: 16px;
+}
+
+.preview-image {
+    max-width: 140px;
+    max-height: 140px;
+    border: 2px solid #bdd8f0;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: none;
+    object-fit: cover;
+}
+
+.file-name {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #346d9e;
+    background-color: #eaf3fb;
+    padding: 4px 12px;
+    border-radius: 5px;
+    margin-bottom: 14px;
+    display: none;
+    word-break: break-all;
+}
+
+/* Tombol Dasar */
+.btn-outline {
+    display: inline-block;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.15s ease;
+}
+
+/* Tombol Browse: Soft Pastel Medical Blue */
+.btn-browse {
+    padding: 7px 28px;
+    background-color: #e6f2fb;
+    color: #346d9e;
+    border: 1.5px solid #a6caec;
+    font-weight: 600;
+}
+
+.btn-browse:hover {
+    background-color: #d3e7f8;
+    border-color: #7ab3e0;
+    color: #27567e;
+}
+
+/* Tombol Predict: Soft Medical Blue Solid */
+.btn-predict {
+    margin-top: 28px;
+    padding: 10px 60px;
+    background-color: #5b9bd5;
+    color: #ffffff;
+    border: 1.5px solid #5b9bd5;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(91, 155, 213, 0.25);
+}
+
+.btn-predict:hover {
+    background-color: #4a89c2;
+    border-color: #4a89c2;
+}
+
+/* Halaman Hasil Klasifikasi (Gambar 3.11) */
+.result-panel {
+    width: 100%;
+    max-width: 720px;
+    border: 1px solid #d8e8f5;
+    border-top: 4px solid #67a3d9;
+    border-radius: 10px;
+    background-color: #ffffff;
+    padding: 36px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(91, 155, 213, 0.08);
+}
+
+.result-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #52789c;
+    margin-bottom: 22px;
+}
+
+.mri-circle {
+    width: 215px;
+    height: 215px;
+    border-radius: 50%;
+    border: 3px solid #7ab3e0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1b2e40;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px rgba(91, 155, 213, 0.16);
+}
+
+.mri-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.predicted-class {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2b547e;
+    background-color: #eaf3fb;
+    border: 1px solid #bdd8f0;
+    padding: 7px 26px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.predicted-note {
+    max-width: 500px;
+    font-size: 13.5px;
+    color: #4c6f91;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* Tombol Return: Soft Medical Blue Solid */
+.btn-return {
+    padding: 9px 54px;
+    background-color: #5b9bd5;
+    color: #ffffff;
+    border: 1.5px solid #5b9bd5;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(91, 155, 213, 0.25);
+}
+
+.btn-return:hover {
+    background-color: #4a89c2;
+    border-color: #4a89c2;
+}

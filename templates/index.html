@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzheimer's Classification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Alzheimer's Classification System</h1>
+    </header>
+
+    <main class="main-container">
+        {% if not result %}
+        <!-- Halaman Utama -->
+        <form class="upload-form" action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+            <div class="section-label">Upload Image</div>
+
+            <div class="upload-box" id="dropzone">
+                <img id="preview-img" class="preview-image" alt="MRI Preview">
+                <div class="upload-text" id="upload-label-text">Upload File</div>
+                <div class="file-name" id="file-name-info"></div>
+
+                <label for="file-input" class="btn-outline btn-browse">browse</label>
+                <input id="file-input" type="file" name="file" accept=".jpg,.jpeg,.png,.bmp,.webp" required hidden>
+            </div>
+
+            <button type="submit" class="btn-outline btn-predict">Predict</button>
+        </form>
+
+        {% else %}
+        <!-- Halaman Hasil Klasifikasi -->
+        <div class="result-panel">
+            <div class="result-label">Result :</div>
+
+            <div class="mri-circle">
+                <img src="data:image/png;base64,{{ result.image_b64 }}" alt="MRI Brain Image">
+            </div>
+
+            <div class="predicted-class">{{ result.predicted_class }}</div>
+
+            {% if result.description %}
+            <p class="predicted-note">{{ result.description }}</p>
+            {% endif %}
+
+            <a href="{{ url_for('index') }}" class="btn-outline btn-return">Return</a>
+        </div>
+        {% endif %}
+    </main>
+
+    <script>
+        const fileInput = document.getElementById("file-input");
+        const previewImg = document.getElementById("preview-img");
+        const fileNameInfo = document.getElementById("file-name-info");
+        const uploadLabelText = document.getElementById("upload-label-text");
+        const dropzone = document.getElementById("dropzone");
+
+        if (fileInput) {
+            fileInput.addEventListener("change", function () {
+                if (this.files && this.files[0]) {
+                    const file = this.files[0];
+                    fileNameInfo.textContent = file.name;
+                    fileNameInfo.style.display = "block";
+                    uploadLabelText.style.display = "none";
+
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        previewImg.src = e.target.result;
+                        previewImg.style.display = "block";
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            dropzone.addEventListener("dragover", function (e) {
+                e.preventDefault();
+                dropzone.classList.add("dragover");
+            });
+
+            dropzone.addEventListener("dragleave", function () {
+                dropzone.classList.remove("dragover");
+            });
+
+            dropzone.addEventListener("drop", function (e) {
+                e.preventDefault();
+                dropzone.classList.remove("dragover");
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    fileInput.files = e.dataTransfer.files;
+                    fileInput.dispatchEvent(new Event("change"));
+                }
+            });
+        }
+    </script>
+</body>
+</html>
